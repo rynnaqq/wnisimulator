@@ -1,0 +1,78 @@
+@layer components {
+  .app-playing .main-content:has(.play-layout) { max-width: 1600px; padding-inline: clamp(18px, 2.8vw, 44px); }
+  .game-feedback-dialog { width: min(520px, calc(100% - 28px)); padding: 25px; overscroll-behavior: contain; }
+  .game-feedback-dialog::backdrop { background: #102b23b3; backdrop-filter: blur(4px); }
+  .game-feedback-dialog .dialog-header h2 { font-size: clamp(25px, 5vw, 32px); }
+  .card-event-dialog { display: flex; flex-direction: column; max-height: calc(100dvh - 32px); overflow: hidden; }
+  .card-event-dialog .dialog-header { flex-shrink: 0; }
+  .card-reveal { display: flex; flex-direction: column; min-height: 0; flex: 1; overflow: hidden; }
+  .card-event-story { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-right: 4px; }
+  .card-event-footer { flex-shrink: 0; padding-top: 14px; border-top: 1px solid var(--line); }
+  .card-event-footer .card-event-actions { max-height: 32dvh; overflow: auto; }
+  .card-event-art { display: grid; justify-items: center; gap: 14px; border: 1px solid #c7c6a6; padding: 20px; border-radius: 14px; color: #594516; background: #f5e6af; }
+  .card-event-musibah { color: #6c3426; background: #f2d9cb; border-color: #d7b09e; }
+  .feedback-deck-label { display: inline-flex; align-items: center; gap: 7px; font-size: 10px; letter-spacing: .12em; font-weight: 750; }
+  .card-event-emblem { display: grid; place-items: center; width: 106px; height: 106px; border-radius: 28px; border: 2px solid currentColor; background: #fffdf75c; transform: rotate(-5deg); }
+  .card-event-emblem > svg { transform: rotate(5deg); }
+  .feedback-tone { font-size: 10px; letter-spacing: .13em; font-weight: 750; }
+  .feedback-player { display: flex; align-items: center; gap: 9px; margin-block: 17px; font-size: 12px; color: var(--ink); }
+  .feedback-player > span:not(.avatar) { display: grid; gap: 3px; min-width: 0; overflow-wrap: anywhere; }
+  .feedback-player small { font-size: 9px; letter-spacing: .09em; font-weight: 700; color: var(--muted); }
+  .feedback-player strong { font-size: 15px; }
+  .card-event-flavor { font-family: 'Outfit Variable', sans-serif; font-size: 20px; line-height: 1.5; color: #26382f; margin-bottom: 20px; }
+  .card-event-effects { border: 1px solid var(--line); background: #f1f1e5; border-radius: 12px; padding: 16px; margin-bottom: 18px; }
+  .card-event-effects h3 { display: flex; align-items: center; gap: 7px; font-size: 14px; margin-bottom: 11px; }
+  .card-event-effects .effect-list { font-size: 13px; }
+  .card-event-effects .effect-list p { font-size: 13px; }
+  .card-event-actions { margin-bottom: 15px; }
+  .card-event-actions > h3 { font-size: 16px; }
+  .card-event-actions .decision-options { max-height: none; overflow: visible; margin-top: 10px; }
+  .card-event-actions .option-button { min-height: 47px; font-size: 13px; }
+  .card-event-actions .option-button small { font-size: 11px; }
+  .feedback-applied { display: flex; align-items: flex-start; gap: 8px; font-size: 12px; line-height: 1.6; color: #315d3b; margin-bottom: 17px; }
+  .feedback-applied > svg { flex-shrink: 0; margin-top: 2px; }
+  .feedback-queue-count { text-align: center; color: var(--muted); font-size: 11px; margin-block: 13px 0; }
+  .event-card-name { display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; margin-bottom: 16px; }
+  .event-dice-stage { min-height: 194px; display: flex; align-items: center; justify-content: center; gap: 25px; background: #214b3c; border-radius: 16px; border: 1px solid #14392a; box-shadow: inset 0 0 0 6px #2c5c47; }
+  .event-dice-stage .die { width: 90px; height: 90px; padding: 17px; gap: 6px; border-radius: 20px; box-shadow: inset -3px -6px 4px #d2ccba, 0 8px 0 #b2baa3, 0 17px 18px #102b2399; animation: feedback-die-in .55s var(--ease-spring) both; }
+  .event-dice-number { display: grid; justify-items: center; gap: 5px; padding-block: 23px 15px; }
+  .event-dice-number small { color: var(--green); font-size: 10px; letter-spacing: .14em; font-weight: 750; }
+  .event-dice-number strong { font-family: 'Outfit Variable', sans-serif; font-size: 64px; color: var(--deep); line-height: 1; }
+  .event-dice-outcome { display: flex; align-items: flex-start; gap: 11px; padding: 15px; border: 1px solid #c5cfb7; border-radius: 11px; background: #e9eedf; color: #284632; margin-bottom: 20px; }
+  .event-dice-outcome > svg { flex-shrink: 0; margin-top: 2px; }
+  .event-dice-outcome p { font-size: 15px; line-height: 1.6; }
+  .victory-popup { display: grid; justify-items: center; gap: 13px; text-align: center; }
+  .victory-crown { position: relative; width: 144px; height: 128px; display: grid; place-items: center; color: #74500d; background: #f4dda1; border: 1px solid #c8a85c; border-radius: 40% 40% 45% 45%; margin-top: 5px; animation: victory-arrive .65s var(--ease-spring) both; }
+  .victory-crown > span { position: absolute; font-size: 23px; top: 5px; left: -12px; }
+  .victory-crown > span:last-child { top: auto; left: auto; bottom: 14px; right: -15px; font-size: 33px; }
+  .victory-eyebrow { font-size: 10px; color: #6b4c1c; font-weight: 800; letter-spacing: .12em; margin-top: 7px; }
+  .victory-popup h3 { font-size: clamp(26px, 6vw, 39px); line-height: 1.1; overflow-wrap: anywhere; max-width: 100%; }
+  .victory-popup > p { font-size: 13px; color: var(--muted); }
+  .victory-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 25px; width: 100%; padding-block: 18px; border-block: 1px solid var(--line); margin-block: 6px; }
+  .victory-stats > span { display: grid; gap: 5px; }
+  .victory-stats small { font-size: 8px; letter-spacing: .1em; color: var(--muted); font-weight: 750; }
+  .victory-stats strong { font-family: 'Outfit Variable', sans-serif; font-size: 19px; color: var(--green); }
+  .victory-popup > .victory-state-note { font-size: 11px; }
+  .table-feedback-banner { position: fixed; z-index: 9; right: 20px; top: 96px; display: flex; align-items: center; gap: 10px; width: min(340px, calc(100% - 32px)); border: 1px solid #becdb5; border-radius: 12px; background: #fffdf7; color: #26382f; padding: 12px; box-shadow: 0 5px 22px #183b2426; }
+  .table-feedback-banner > svg { flex-shrink: 0; color: var(--green); }
+  .table-feedback-banner > span { display: grid; gap: 3px; min-width: 0; font-size: 11px; line-height: 1.45; }
+  .table-feedback-banner strong { font-size: 12px; }
+  .table-feedback-banner > button { margin-left: auto; }
+  @keyframes feedback-die-in { from { transform: translateY(-16px) rotate(-30deg) scale(.8); opacity: 0; } to { transform: translateY(0) rotate(0) scale(1); opacity: 1; } }
+  @keyframes victory-arrive { from { opacity: 0; transform: translateY(16px) rotate(-8deg) scale(.85); } to { opacity: 1; transform: translateY(0) rotate(0) scale(1); } }
+}
+@layer responsive {
+  @media (max-width: 850px) {
+    .app-playing .main-content:has(.play-layout) { padding-inline: 12px; }
+    .game-feedback-dialog { padding: 21px; max-height: calc(100dvh - 32px); }
+    .card-event-art { padding: 15px; gap: 10px; }
+    .card-event-emblem { width: 84px; height: 84px; border-radius: 23px; }
+    .card-event-emblem > svg { width: 52px; height: 52px; }
+    .card-event-flavor { font-size: 19px; }
+    .event-dice-stage { min-height: 168px; }
+    .event-dice-stage .die { width: 80px; height: 80px; }
+    .table-feedback-banner { top: auto; bottom: calc(145px + env(safe-area-inset-bottom, 0px)); right: 12px; padding: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .event-dice-stage .die, .victory-crown { animation: none; } }
+  [data-reduced-motion=true] .event-dice-stage .die, [data-reduced-motion=true] .victory-crown { animation: none; }
+}

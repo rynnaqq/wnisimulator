@@ -1,0 +1,43 @@
+.room-invite-notification {
+  position: fixed;
+  inset: 88px 24px auto auto;
+  margin: 0;
+  inline-size: min(390px, calc(100dvw - 24px));
+  max-block-size: calc(100dvh - 120px);
+  overflow: auto;
+  z-index: 150;
+  padding: 18px;
+  border: 1px solid #c2cdb7;
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 12px 36px #183d2826, 0 2px 6px #183d2812;
+  font-family: 'DM Sans Variable', sans-serif;
+  animation: invite-notice-in .22s ease-out;
+}
+.room-invite-notification::backdrop { background: transparent; pointer-events: none; }
+.room-invite-notification > header { display: flex; gap: 11px; align-items: center; }
+.invite-notice-icon { display: grid; place-items: center; flex: 0 0 44px; block-size: 44px; border-radius: 12px; background: #f3e5bd; color: #735019; }
+.room-invite-notification > header > div { flex: 1; min-inline-size: 0; }
+.room-invite-notification > header > div > span { display: block; margin-block-end: 4px; color: #57694d; font-size: 8px; font-weight: 750; letter-spacing: .12em; }
+.room-invite-notification h2 { font-family: 'Outfit Variable', sans-serif; font-size: 18px; font-weight: 500; line-height: 1.2; overflow-wrap: anywhere; }
+.room-invite-notification h2 strong { font-weight: 750; }
+.room-invite-notification > header > .icon-button { align-self: flex-start; inline-size: 38px; block-size: 44px; margin: -9px -9px 0 0; }
+.invite-notice-room { display: flex; align-items: center; gap: 10px; margin-block: 17px 14px; padding: 12px 13px; border: 1px solid #d9dfd0; border-radius: 10px; background: #edf1e5; color: var(--green); }
+.invite-notice-room > svg { flex-shrink: 0; }
+.invite-notice-room > div { display: grid; gap: 3px; }
+.invite-notice-room > div > span { font-size: 8px; letter-spacing: .1em; }
+.invite-notice-room strong { font-family: 'Outfit Variable', sans-serif; font-size: 22px; letter-spacing: .12em; line-height: 1; }
+.invite-notice-room > span { margin-inline-start: auto; font-size: 10px; }
+.invite-notice-actions { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.invite-notice-actions .button { min-block-size: 44px; padding: 11px 14px; font-size: 12px; }
+.room-invite-notification > footer { margin-block-start: 13px; color: #64715c; font-size: 10px; line-height: 1.5; }
+.room-invite-notification > footer button { display: inline-flex; gap: 3px; align-items: center; padding: 3px 2px; color: var(--green); font: inherit; font-weight: 750; text-decoration: underline; text-underline-offset: 3px; }
+.invite-notice-error { display: flex; align-items: flex-start; gap: 7px; margin-block: 0 12px; color: #953f31; font-size: 11px; line-height: 1.5; }
+.invite-notice-error svg { flex: 0 0 auto; margin-block-start: 1px; }
+@keyframes invite-notice-in { from { opacity: 0; translate: 0 -8px; } to { opacity: 1; translate: 0 0; } }
+@media (max-width: 850px) {
+  .room-invite-notification { inset: calc(124px + env(safe-area-inset-top)) 12px auto auto; max-block-size: calc(100dvh - 154px); padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .room-invite-notification { animation: none; } }
+[data-reduced-motion=true] .room-invite-notification { animation: none; }

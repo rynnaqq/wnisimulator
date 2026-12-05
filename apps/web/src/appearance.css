@@ -1,0 +1,1367 @@
+/*
+ * WNI appearance layer
+ *
+ * This file is intentionally unlayered. The feature styles are code-split into the
+ * shared component layer, so keeping the theme unlayered makes these color and
+ * accessibility decisions stable even when a lazy stylesheet arrives later.
+ */
+
+html[data-theme='light'] {
+  color-scheme: light;
+  --paper: #f7f7f2;
+  --card: #fffdf7;
+  --ink: #183229;
+  --muted: #53665c;
+  --green: #245e46;
+  --deep: #173c2c;
+  --red: #a33e30;
+  --yellow: #edc960;
+  --line: #cdd5ca;
+  --soft: #e6ece1;
+  --surface-raised: #fffefa;
+  --surface-muted: #ebeee4;
+  --surface-tint: #e3ecdd;
+  --surface-hover: #dce7d8;
+  --border-strong: #819187;
+  --control-line: #788b80;
+  --on-accent: #fffdf7;
+  --accent-soft: #dce9d8;
+  --danger-ink: #92382d;
+  --danger-soft: #f5e0da;
+  --gold-ink: #6b5018;
+  --warning-soft: #f5e8c7;
+  --backdrop: #102a2080;
+  --shadow-panel: 0 18px 42px -30px #173c2c70;
+  --scroll-thumb: #819187;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #111e19;
+  --card: #13231b;
+  --ink: #f1f0df;
+  --muted: #b8c6bc;
+  --green: #8ecba7;
+  --deep: #091f16;
+  --red: #f19a89;
+  --yellow: #e8c76f;
+  --line: #354b40;
+  --soft: #1b3025;
+  --surface-raised: #192c22;
+  --surface-muted: #172820;
+  --surface-tint: #21392b;
+  --surface-hover: #294637;
+  --border-strong: #6f8879;
+  --control-line: #72887b;
+  --on-accent: #07140e;
+  --accent-soft: #203c2d;
+  --danger-ink: #ffad9d;
+  --danger-soft: #452821;
+  --gold-ink: #efd17d;
+  --warning-soft: #3c341f;
+  --backdrop: #020805c9;
+  --shadow-panel: 0 20px 52px -28px #000c;
+  --scroll-thumb: #667d70;
+}
+
+html[data-theme] {
+  accent-color: var(--green);
+  background: var(--paper);
+  color: var(--ink);
+  scrollbar-color: var(--scroll-thumb) var(--paper);
+}
+
+html[data-theme] body,
+html[data-theme] #root,
+html[data-theme] .app,
+html[data-theme] .auth-app {
+  min-height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+html[data-theme] body {
+  overflow-wrap: break-word;
+}
+
+html[data-theme] ::selection {
+  background: var(--yellow);
+  color: #10291f;
+}
+
+html[data-theme] :focus-visible {
+  outline-color: var(--yellow);
+  outline-offset: 3px;
+}
+
+html[data-theme] :where(input, select, textarea) {
+  caret-color: var(--green);
+}
+
+html[data-theme] :where(input, textarea)::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+html[data-theme] :where(a, .text-button, .rules-link, .spectator-back) {
+  color: var(--green);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+html[data-theme] :where(.button, .icon-button, .theme-toggle, .sound-toggle) {
+  min-block-size: 44px;
+}
+
+html[data-theme] :where(.icon-button, .theme-toggle, .sound-toggle) {
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: 10px;
+  color: var(--ink);
+}
+
+html[data-theme] :where(.icon-button, .theme-toggle, .sound-toggle):hover {
+  background: var(--soft);
+  color: var(--green);
+}
+
+html[data-theme] :disabled {
+  opacity: .52;
+}
+
+/* Masthead and primary navigation */
+html[data-theme] .masthead {
+  border-color: var(--line);
+  background: var(--card);
+  box-shadow: 0 10px 28px -28px #000a;
+}
+
+html[data-theme] .brand,
+html[data-theme] .brand-die {
+  color: var(--green);
+}
+
+html[data-theme] .brand-dot {
+  color: var(--red);
+}
+
+html[data-theme] .main-nav button {
+  min-height: 44px;
+  color: var(--muted);
+}
+
+html[data-theme] .main-nav button:hover,
+html[data-theme] .social-nav-button:hover,
+html[data-theme] .social-nav-button.is-active {
+  background: var(--soft);
+  color: var(--green);
+}
+
+html[data-theme] :where(.main-nav .nav-active, .filter-tabs .selected, .auth-tabs > .selected) {
+  background: var(--green);
+  color: var(--on-accent);
+}
+
+html[data-theme] :where(.main-nav .nav-active, .filter-tabs .selected, .auth-tabs > .selected):hover {
+  background: color-mix(in srgb, var(--green) 86%, var(--deep));
+  color: var(--on-accent);
+}
+
+html[data-theme] .main-nav button.nav-active {
+  background: var(--green);
+  color: var(--on-accent);
+}
+
+html[data-theme] .main-nav button.nav-active:hover {
+  background: color-mix(in srgb, var(--green) 86%, var(--deep));
+  color: var(--on-accent);
+}
+
+html[data-theme] .header-avatar {
+  border-color: var(--line);
+}
+
+html[data-theme] :where(.connection-status, .play-heading p, .play-facts, .board-caption, .board-fit) {
+  color: var(--muted);
+}
+
+html[data-theme] .connection-status.is-connected,
+html[data-theme] .ready-indicator,
+html[data-theme] .text-green {
+  color: var(--green);
+}
+
+html[data-theme] .status-dot {
+  background: var(--green);
+}
+
+html[data-theme] .status-muted {
+  background: var(--muted);
+}
+
+html[data-theme] .preference-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Forms and shared controls */
+html[data-theme] :where(input:not([type='checkbox'], [type='radio'], [type='range']), select, textarea) {
+  min-height: 44px;
+  border: 1px solid var(--control-line);
+  background: var(--surface-raised);
+  color: var(--ink);
+  box-shadow: none;
+}
+
+html[data-theme] :where(input:not([type='checkbox'], [type='radio'], [type='range']), select, textarea):hover {
+  border-color: var(--green);
+}
+
+html[data-theme] :where(input:not([type='checkbox'], [type='radio'], [type='range']), select, textarea):focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 24%, transparent);
+}
+
+html[data-theme] :where(.room-form label, .character-field legend, .host-controls label, .social-add-form > label, .room-chat form > label) {
+  color: var(--ink);
+}
+
+html[data-theme] .button-primary {
+  background: var(--green);
+  color: var(--on-accent);
+  box-shadow: 0 8px 18px -14px #000c;
+}
+
+html[data-theme] .button-primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--green) 86%, var(--deep));
+  color: var(--on-accent);
+}
+
+html[data-theme] .button-secondary {
+  border: 1px solid var(--border-strong);
+  background: var(--surface-muted);
+  color: var(--green);
+}
+
+html[data-theme] .button-secondary:not(:disabled):hover {
+  background: var(--surface-hover);
+}
+
+html[data-theme] .button-danger {
+  border: 1px solid color-mix(in srgb, var(--danger-ink) 65%, transparent);
+  background: var(--danger-soft);
+  color: var(--danger-ink);
+}
+
+html[data-theme] .button-danger:not(:disabled):hover {
+  background: color-mix(in srgb, var(--danger-soft) 78%, var(--danger-ink));
+}
+
+html[data-theme] .button-ghost {
+  color: var(--green);
+}
+
+html[data-theme] :where(.entry-tabs, .filter-tabs, .auth-tabs, .admin-tabs) {
+  background: var(--surface-muted);
+  border-color: var(--line);
+}
+
+html[data-theme] :where(.entry-tabs, .filter-tabs, .auth-tabs, .admin-tabs) button {
+  min-height: 44px;
+  color: var(--muted);
+}
+
+html[data-theme] :where(.entry-tabs, .filter-tabs, .auth-tabs) .selected,
+html[data-theme] .admin-tabs button[aria-selected='true'] {
+  background: var(--surface-raised);
+  color: var(--green);
+  box-shadow: none;
+}
+
+/* Printed perimeter tiles and game pieces stay physical in both themes. */
+html[data-theme] .board {
+  --paper: #f5f2e8;
+  --card: #fffdf7;
+  --ink: #26382f;
+  --muted: #536054;
+  --green: #285540;
+  --deep: #173c2c;
+  --red: #a33e30;
+  --yellow: #f2ca66;
+  --line: #dcded1;
+  color: var(--ink);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+html[data-theme] .board-center {
+  background: #f5f2e8;
+  color: #26382f;
+}
+
+html[data-theme] .board-tile {
+  color: #26382f;
+}
+
+html[data-theme] .tile-start { color: #285540; }
+html[data-theme] .tile-takdir { color: #705218; }
+html[data-theme] .tile-musibah { color: #92382d; }
+html[data-theme] .tile-tax,
+html[data-theme] .tile-toll { color: #455862; }
+html[data-theme] .tile-court,
+html[data-theme] .tile-jail { color: #515c54; }
+html[data-theme] .tile-pungli,
+html[data-theme] .tile-pertamina { color: #92382d; }
+
+html[data-theme] .owner-dot {
+  background: var(--owner-color);
+}
+
+html[data-theme] .property-band {
+  background: var(--group-color);
+}
+
+html[data-theme] :where(.die, .reveal-die-seat) {
+  background: #fffdf7;
+  border-color: #cec8b6;
+  color: #26382f;
+}
+
+html[data-theme] .die i.dot-visible {
+  background: #285540;
+}
+
+html[data-theme] .board-current-location {
+  border-color: #c5d4b9;
+  background: #e5edda;
+  color: #285540;
+}
+
+html[data-theme='light'] .board-current-location > span > span {
+  color: var(--muted);
+}
+
+html[data-theme] :where(.board-view-controls .button-secondary, .board-focus-control) {
+  background: var(--surface-raised);
+  color: var(--green);
+}
+
+html[data-theme] .board-view-controls > button[aria-pressed='true'] {
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--on-accent);
+}
+
+/* Game shell, room, player list, history and chat */
+html[data-theme] :where(.room-panel, .social-panel, .spectator-sidebar) {
+  background: var(--card);
+  border-color: var(--line);
+  color: var(--ink);
+  box-shadow: var(--shadow-panel);
+}
+
+html[data-theme] .welcome-title {
+  background: var(--deep);
+  color: #fffdf7;
+}
+
+html[data-theme] .welcome-title p {
+  color: #c8dacd;
+}
+
+html[data-theme] :where(.room-promise, .player-identity small, .player-identity > span, .empty-seat, .waiting-note, .decision-panel > p, .footer, .log-turn) {
+  color: var(--muted);
+}
+
+html[data-theme] :where(.room-promise, .room-invite, .host-controls, .room-bottom-actions, .player-row + .player-row, .social-person-row + .social-person-row) {
+  border-color: var(--line);
+}
+
+html[data-theme] :where(.ready-indicator, .is-ready) {
+  background: var(--accent-soft);
+}
+
+html[data-theme] .empty-seat > span {
+  border-color: var(--border-strong);
+}
+
+html[data-theme] :where(.decision-panel, .table-note, .spectator-decision, .spectator-turn) {
+  border-color: var(--line);
+  background: var(--surface-muted);
+  color: var(--ink);
+  box-shadow: none;
+}
+
+html[data-theme] :where(.decision-panel.your-decision, .your-decision, .spectator-turn) {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+html[data-theme] :where(.turn-chip, .player-turn .player-cash, .room-invite strong) {
+  color: var(--green);
+}
+
+html[data-theme] :where(.pause-notice, .connection-help) {
+  color: var(--gold-ink);
+}
+
+html[data-theme] .game-history {
+  border-color: var(--line);
+  background: transparent;
+  box-shadow: none;
+}
+
+html[data-theme] .game-history p {
+  color: var(--ink);
+}
+
+html[data-theme] :where(.offline-banner, .spectator-error) {
+  border: 1px solid color-mix(in srgb, var(--gold-ink) 45%, transparent);
+  background: var(--warning-soft);
+  color: var(--gold-ink);
+}
+
+html[data-theme] .room-chat {
+  border-color: var(--line);
+  background: var(--surface-raised);
+}
+
+html[data-theme] .room-chat > header {
+  border-color: var(--line);
+  background: var(--surface-muted);
+}
+
+html[data-theme] :where(.room-chat li, .room-chat li.is-mine) {
+  background: var(--surface-muted);
+  color: var(--ink);
+}
+
+html[data-theme] .room-chat li.is-mine {
+  background: var(--accent-soft);
+}
+
+html[data-theme] :where(.room-chat li strong, .room-chat > header > div) {
+  color: var(--green);
+}
+
+html[data-theme] :where(.room-chat li time, .room-chat form > small, .room-chat-empty, .room-chat-unavailable) {
+  color: var(--muted);
+}
+
+html[data-theme] :where(.room-chat form, .room-chat > header) {
+  border-color: var(--line);
+}
+
+html[data-theme] .room-chat-unread {
+  background: var(--green);
+  color: var(--on-accent);
+}
+
+/* Auth */
+html[data-theme] .auth-masthead nav > button:not(.button) {
+  color: var(--muted);
+}
+
+html[data-theme] .auth-story-copy,
+html[data-theme] :where(.auth-form-intro p, .auth-footnote, .auth-under-card, .auth-story-note) {
+  color: var(--muted);
+}
+
+html[data-theme] .auth-story h1 > span::after {
+  background: var(--yellow);
+}
+
+html[data-theme] .auth-player-pass {
+  border-color: var(--line);
+  background: var(--accent-soft);
+  color: var(--ink);
+  box-shadow: 0 16px 32px -26px #000b;
+}
+
+html[data-theme] .auth-form-card {
+  border-color: var(--line);
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--shadow-panel);
+}
+
+html[data-theme] :where(.auth-form-section, .auth-form-card, .auth-under-card) {
+  background-image: none;
+}
+
+html[data-theme] .auth-form-icon {
+  background: var(--accent-soft);
+  color: var(--green);
+}
+
+html[data-theme] :where(.auth-pass-icon, .account-identity, .account-badge-setting) {
+  border-color: var(--line);
+  background: var(--surface-muted);
+  color: var(--green);
+}
+
+html[data-theme] :where(.account-badge-copy strong, .account-badge-copy small) {
+  color: var(--ink);
+}
+
+html[data-theme] .account-badge-copy small,
+html[data-theme] .account-note {
+  color: var(--muted);
+}
+
+html[data-theme] .auth-setup {
+  border-color: color-mix(in srgb, var(--gold-ink) 45%, transparent);
+  background: var(--warning-soft);
+  color: var(--gold-ink);
+}
+
+html[data-theme] .auth-input-wrap {
+  color: var(--muted);
+}
+
+html[data-theme] :where(.auth-error, .admin-error, .social-status-error, .room-chat-error, .abuse-error, .admin-dialog-error) {
+  border-color: color-mix(in srgb, var(--danger-ink) 45%, transparent);
+  background: var(--danger-soft);
+  color: var(--danger-ink);
+}
+
+html[data-theme] :where(.auth-feedback:not(.auth-error), .abuse-success) {
+  background: var(--accent-soft);
+  color: var(--green);
+}
+
+/* Library, rules and cards */
+html[data-theme] :where(.library-page, .rules-page, .catalog-overview) {
+  color: var(--ink);
+}
+
+html[data-theme] .catalog-overview {
+  border-color: var(--line);
+  background: var(--surface-muted);
+  box-shadow: none;
+}
+
+html[data-theme] .library-page .section-heading {
+  align-items: center;
+  margin-block: 8px 20px;
+  gap: 24px;
+}
+
+html[data-theme] .library-page .section-heading h1 {
+  font-size: clamp(36px, 3.2vw, 42px);
+  line-height: 1.02;
+}
+
+html[data-theme] .library-page .section-heading p {
+  margin-top: 12px;
+  line-height: 1.65;
+}
+
+html[data-theme] .library-page .library-deck-art {
+  margin-right: 12px;
+  padding-block: 4px;
+}
+
+html[data-theme] .library-page .library-deck-art > div {
+  width: 70px;
+  height: 105px;
+  gap: 8px;
+  border-color: color-mix(in srgb, var(--gold-ink) 45%, transparent);
+  background: #fffdf7;
+  color: #6b5018;
+  box-shadow: 0 10px 22px -18px #000b;
+}
+
+html[data-theme] .library-page .library-deck-art > div + div {
+  margin-left: -12px;
+  margin-top: 10px;
+  border-color: #8f392d;
+  background: #a84734;
+  color: #fffdf7;
+}
+
+html[data-theme] .catalog-overview {
+  padding: 14px 0;
+  margin-bottom: 16px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+html[data-theme] .catalog-overview > div > span {
+  display: none;
+}
+
+html[data-theme] .catalog-overview strong {
+  margin-block: 0 3px;
+  font-size: 20px;
+}
+
+html[data-theme] .catalog-overview p {
+  font-size: 10px;
+}
+
+html[data-theme] .catalog-balance > div:first-child {
+  margin-bottom: 6px;
+}
+
+html[data-theme] .catalog-balance-track {
+  height: 8px;
+}
+
+html[data-theme] :where(.library-toolbar, .rules-callout, .special-rules article) {
+  background: transparent;
+  box-shadow: none;
+}
+
+html[data-theme] .special-rules {
+  border-block: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+}
+
+html[data-theme] :where(.rule-icon, .rules-steps article:nth-child(3n) .rule-icon) {
+  background: var(--surface-muted);
+  color: var(--green);
+}
+
+html[data-theme] .library-search {
+  border-color: var(--control-line);
+  background: var(--surface-raised);
+}
+
+html[data-theme] .library-card {
+  border-color: var(--line);
+  background: var(--surface-raised);
+  color: var(--gold-ink);
+  box-shadow: none;
+}
+
+html[data-theme] .library-card.musibah {
+  color: var(--danger-ink);
+}
+
+html[data-theme] :where(.library-card > p, .library-card.musibah > p, .library-source, .source-note, .special-rules p) {
+  color: var(--muted);
+}
+
+html[data-theme] .library-card-icon {
+  border-color: currentColor;
+  background: #fffdf7;
+  color: #6b5018;
+}
+
+html[data-theme] .library-card.musibah .library-card-icon {
+  color: #92382d;
+}
+
+html[data-theme] :where(.sentiment-positive, .card-sentiment-positive) { color: var(--green); }
+html[data-theme] :where(.sentiment-negative, .card-sentiment-negative) { color: var(--danger-ink); }
+
+html[data-theme] .stop-badge {
+  background: var(--danger-ink);
+  color: var(--paper);
+  outline-color: var(--danger-ink);
+}
+
+html[data-theme] .stop-filter.selected {
+  background: var(--danger-soft);
+  color: var(--danger-ink);
+}
+
+html[data-theme] :where(.property-owner, .asset-list > div, .stored-cards > button, .roll-outcome, .effect-choices > div, .card-news) {
+  border-color: var(--line);
+  background: var(--surface-muted);
+  color: var(--ink);
+}
+
+html[data-theme] .card-news li + li {
+  border-color: var(--line);
+}
+
+/* Friends and spectator surfaces */
+html[data-theme] .social-panel {
+  box-shadow: none;
+}
+
+html[data-theme] .social-heading,
+html[data-theme] .social-section + .social-section {
+  border-color: var(--line);
+}
+
+html[data-theme] :where(.social-card, .social-empty) {
+  border-color: var(--line);
+  background: transparent;
+  color: var(--ink);
+}
+
+html[data-theme] :where(.social-refresh, .social-icon-action, .social-person-row button) {
+  min-width: 44px;
+  min-height: 44px;
+  background: var(--surface-muted);
+  color: var(--green);
+}
+
+html[data-theme] :where(.social-refresh, .social-icon-action, .social-person-row button):hover {
+  background: var(--surface-hover);
+}
+
+html[data-theme] .social-card-actions .social-icon-action,
+html[data-theme] .social-person-row > div button:last-child {
+  background: var(--danger-soft);
+  color: var(--danger-ink);
+}
+
+html[data-theme] :where(.social-heading span, .social-invite-card span, .social-hint, .social-pending-row, .social-empty span) {
+  color: var(--muted);
+}
+
+html[data-theme] .social-add-form > label {
+  color: var(--ink);
+}
+
+html[data-theme] :where(.social-section-title > span, .social-pending-row small) {
+  background: var(--surface-muted);
+  color: var(--muted);
+}
+
+html[data-theme] :where(.spectator-eyebrow, .spectator-mode, .social-friend-identity > small) {
+  color: var(--green);
+}
+
+html[data-theme] :where(.spectator-heading p, .spectator-mode p, .spectator-privacy, .spectator-empty p) {
+  color: var(--muted);
+}
+
+html[data-theme] :where(.spectator-live, .social-watch-button) {
+  border-color: var(--line);
+  background: var(--accent-soft);
+  color: var(--green);
+}
+
+html[data-theme] .spectator-live.is-paused {
+  border-color: color-mix(in srgb, var(--gold-ink) 45%, transparent);
+  background: var(--warning-soft);
+  color: var(--gold-ink);
+}
+
+html[data-theme] .spectator-empty {
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
+/* Admin pages */
+html[data-theme] :where(.admin-panel, .admin-section, .admin-heading, .admin-access-state) {
+  color: var(--ink);
+}
+
+html[data-theme] :where(.admin-heading, .admin-section, .admin-stat-grid article, .admin-summary-grid article, .admin-card-item, .admin-access-state) {
+  border-color: var(--line);
+  background: var(--card);
+  background-image: none;
+  box-shadow: none;
+}
+
+html[data-theme] :where(.admin-account, .admin-status-line, .admin-card-count, .admin-dialog-note) {
+  border-color: var(--line);
+  background: var(--surface-muted);
+  color: var(--ink);
+}
+
+html[data-theme] :where(.admin-heading p, .admin-section-intro > p, .admin-stat-grid span, .admin-stat-grid small, .admin-summary-grid p, .admin-card-copy p, .admin-card-dialog label > span) {
+  color: var(--muted);
+}
+
+html[data-theme] :where(.admin-stat-grid strong, .admin-card-metrics strong, .admin-access-state h1) {
+  color: var(--ink);
+}
+
+html[data-theme] .admin-table-scroll {
+  border-color: var(--line);
+  background: var(--card);
+}
+
+html[data-theme] .admin-table :where(th, td) {
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+html[data-theme] .admin-table th {
+  background: var(--surface-muted);
+  color: var(--muted);
+}
+
+html[data-theme] .admin-table tbody tr:hover {
+  background: var(--surface-muted);
+}
+
+html[data-theme] .admin-card-search > div {
+  border-color: var(--control-line);
+  background: var(--surface-raised);
+}
+
+html[data-theme] .admin-card-toolbar fieldset button {
+  border-color: var(--line);
+  color: var(--muted);
+}
+
+html[data-theme] .admin-card-toolbar fieldset button[aria-pressed='true'] {
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--on-accent);
+}
+
+html[data-theme] .admin-card-copy > div b,
+html[data-theme] .admin-badge {
+  background: var(--deep);
+  color: #fffdf7;
+}
+
+/* Dialog foundation and all gameplay overlays */
+html[data-theme] .dialog {
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 28px 90px -34px #000e;
+}
+
+html[data-theme] .dialog::backdrop {
+  background: var(--backdrop);
+}
+
+html[data-theme] .dialog-header {
+  border-color: var(--line);
+}
+
+html[data-theme] .dialog > p,
+html[data-theme] .dialog .fine-print {
+  color: var(--muted);
+}
+
+html[data-theme] :where(.settings-row, .dialog-actions, .card-event-footer, .court-next-step) {
+  border-color: var(--line);
+}
+
+html[data-theme] :where(.card-dialog-art, .card-event-story, .rent-confirmation, .court-hearing-intro, .jail-quiz-question) {
+  border-color: var(--line);
+  background: var(--warning-soft);
+  color: var(--gold-ink);
+  box-shadow: none;
+}
+
+html[data-theme] :where(.musibah .card-dialog-art, .card-event-story.musibah, .court-consequence, .jail-quiz-penalty) {
+  background: var(--danger-soft);
+  color: var(--danger-ink);
+}
+
+html[data-theme] :where(.roll-outcome, .effect-list, .rent-note, .court-hearing-note, .jail-quiz-source, .game-feedback-dialog p) {
+  color: var(--muted);
+}
+
+html[data-theme] :where(.roll-values, .court-route, .feedback-applied) {
+  color: var(--green);
+}
+
+html[data-theme] :where(.card-event-effects, .rent-table, .court-odds, .jail-quiz-options, .feedback-player, .feedback-tone) {
+  border-color: var(--line);
+  background: var(--surface-muted);
+  color: var(--ink);
+}
+
+html[data-theme] :where(.dice-reveal-dialog, .court-hearing-dialog, .jail-quiz-dialog, .game-feedback-dialog, .victory-dialog) {
+  background-image: none;
+}
+
+html[data-theme] :where(.dice-result, .dice-destination, .event-dice-result) {
+  border-color: var(--line);
+  background: var(--surface-muted);
+  color: var(--ink);
+}
+
+html[data-theme] :where(.court-hearing-intro, .court-odds-row, .court-consequence, .court-route > span, .jail-quiz-clock, .jail-quiz-lock, .jail-quiz-source) {
+  border-color: var(--line);
+  background: var(--surface-muted);
+  color: var(--ink);
+}
+
+html[data-theme] :where(.court-hearing-intro span, .court-odds-row small, .court-hearing-note, .court-next-step, .court-consequence small, .jail-quiz-no-close, .jail-quiz-ready-note, .jail-quiz-lock span, .jail-quiz-source small) {
+  color: var(--muted);
+}
+
+html[data-theme] :where(.court-odds-danger > strong, .court-odds-selected.court-odds-danger, .court-verdict-stamp, .court-route .court-route-jail, .jail-quiz-clock-urgent, .jail-quiz-attempt-used, .jail-quiz-result-mark) {
+  border-color: color-mix(in srgb, var(--danger-ink) 50%, transparent);
+  background: var(--danger-soft);
+  color: var(--danger-ink);
+}
+
+html[data-theme] :where(.court-odds-warning > strong, .court-odds-selected.court-odds-warning) {
+  border-color: color-mix(in srgb, var(--gold-ink) 45%, transparent);
+  background: var(--warning-soft);
+  color: var(--gold-ink);
+}
+
+html[data-theme] :where(.court-odds-safe > strong, .court-odds-selected.court-odds-safe, .court-verdict-free .court-verdict-stamp, .court-route .court-route-free, .jail-quiz-result-correct) {
+  border-color: color-mix(in srgb, var(--green) 45%, transparent);
+  background: var(--accent-soft);
+  color: var(--green);
+}
+
+html[data-theme] .jail-quiz-progress {
+  background: var(--line);
+}
+
+html[data-theme] .jail-quiz-progress i {
+  background: var(--green);
+}
+
+html[data-theme] .jail-quiz-attempt {
+  border-color: var(--line);
+  background: var(--surface-muted);
+  color: var(--muted);
+}
+
+html[data-theme] .jail-quiz-attempt-current {
+  border-color: var(--green);
+  background: var(--accent-soft);
+  color: var(--green);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 20%, transparent);
+}
+
+html[data-theme] .jail-quiz-question {
+  color: var(--ink);
+}
+
+html[data-theme] .jail-quiz-options button {
+  border-color: var(--line);
+  background: var(--surface-raised);
+  color: var(--ink);
+}
+
+html[data-theme] .jail-quiz-options button > span {
+  background: var(--accent-soft);
+  color: var(--green);
+}
+
+html[data-theme] .jail-quiz-options button:not(:disabled):hover {
+  border-color: var(--green);
+  background: var(--surface-hover);
+}
+
+html[data-theme] :where(.card-event-art, .victory-crown) {
+  border-color: color-mix(in srgb, var(--gold-ink) 45%, transparent);
+  background: var(--warning-soft);
+  color: var(--gold-ink);
+}
+
+html[data-theme] .card-event-musibah {
+  border-color: color-mix(in srgb, var(--danger-ink) 45%, transparent);
+  background: var(--danger-soft);
+  color: var(--danger-ink);
+}
+
+html[data-theme] .card-event-emblem {
+  background: color-mix(in srgb, var(--surface-raised) 42%, transparent);
+}
+
+html[data-theme] .card-event-flavor {
+  color: var(--ink);
+}
+
+html[data-theme] :where(.event-dice-outcome, .table-feedback-banner) {
+  border-color: var(--line);
+  background: var(--surface-raised);
+  color: var(--ink);
+  box-shadow: var(--shadow-panel);
+}
+
+html[data-theme] :where(.dice-stage-label, .dice-stage-bottom) {
+  color: #f6edcf;
+}
+
+html[data-theme] .dice-ghost { color: var(--gold-ink); }
+html[data-theme] .dice-connection-note { color: var(--danger-ink); }
+
+html[data-theme] :where(.victory-popup, .victory-stats, .results-panel) {
+  border-color: var(--line);
+  background: var(--surface-muted);
+  color: var(--gold-ink);
+  box-shadow: none;
+}
+
+html[data-theme] :where(.match-closed-symbol, .invalid-stamp) {
+  border-color: color-mix(in srgb, var(--danger-ink) 45%, transparent);
+  background: var(--danger-soft);
+  color: var(--danger-ink);
+}
+
+html[data-theme] :where(.results-rankings li, .victory-stats > div) {
+  border-color: var(--line);
+}
+
+/* Notices, moderation and invite overlays */
+html[data-theme] :where(.landing-notice, .room-invite-notification, .abuse-bar, .card-event-blocked) {
+  border-color: var(--line);
+  background: var(--accent-soft);
+  color: var(--ink);
+  box-shadow: none;
+}
+
+html[data-theme] .room-invite-notification {
+  background: var(--card);
+  box-shadow: var(--shadow-panel);
+}
+
+html[data-theme] .invite-notice-icon {
+  background: var(--warning-soft);
+  color: var(--gold-ink);
+}
+
+html[data-theme] .invite-notice-room {
+  border-color: var(--line);
+  background: var(--surface-muted);
+  color: var(--green);
+}
+
+html[data-theme] :where(.room-invite-notification > header > div > span, .room-invite-notification > footer) {
+  color: var(--muted);
+}
+
+html[data-theme] .invite-notice-error {
+  color: var(--danger-ink);
+}
+
+html[data-theme] :where(.landing-notice small, .abuse-saving) {
+  color: var(--green);
+}
+
+html[data-theme] :where(.abuse-mark, .abuse-open) {
+  border-color: color-mix(in srgb, var(--gold-ink) 45%, transparent);
+  background: var(--warning-soft);
+  color: var(--gold-ink);
+}
+
+html[data-theme] .abuse-toggle {
+  border-color: var(--line);
+  background: var(--surface-muted);
+}
+
+html[data-theme] .abuse-toggle :where(strong, small) {
+  color: var(--ink);
+}
+
+html[data-theme] .abuse-toggle small,
+html[data-theme] :where(.abuse-hint, .abuse-empty, .abuse-public-effects li span, .abuse-history li small) {
+  color: var(--muted);
+}
+
+html[data-theme] :where(.abuse-group, .abuse-public-effects, .abuse-history, .abuse-public-effects li, .abuse-history li) {
+  border-color: var(--line);
+}
+
+html[data-theme] :where(.abuse-money-input, .abuse-target select, .abuse-group select, .abuse-group input) {
+  border-color: var(--control-line);
+  background: var(--surface-raised);
+  color: var(--ink);
+}
+
+html[data-theme] .abuse-history li > span {
+  background: var(--surface-muted);
+  color: var(--gold-ink);
+}
+
+/* Preferences: explicit three-state appearance and sound controls. */
+html[data-theme] .appearance-settings,
+html[data-theme] .sound-settings {
+  display: grid;
+  gap: 14px;
+  padding-block: 20px;
+  border-top: 1px solid var(--line);
+}
+
+html[data-theme] .settings-section-title {
+  display: grid;
+  gap: 4px;
+  color: var(--ink);
+  font-size: 15px;
+}
+
+html[data-theme] .settings-section-title h3 {
+  font-size: 15px;
+}
+
+html[data-theme] .settings-section-title p {
+  max-width: 60ch;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+html[data-theme] .theme-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+html[data-theme] .theme-option {
+  display: grid;
+  place-items: center;
+  gap: 7px;
+  min-height: 72px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 650;
+}
+
+html[data-theme] .theme-option:hover {
+  border-color: var(--green);
+  background: var(--surface-muted);
+  color: var(--ink);
+}
+
+html[data-theme] .theme-option[aria-checked='true'] {
+  border-color: var(--green);
+  background: var(--accent-soft);
+  color: var(--green);
+  box-shadow: inset 0 0 0 1px var(--green);
+}
+
+html[data-theme] .volume-control {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+html[data-theme] .volume-control label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+html[data-theme] .volume-control label output {
+  color: var(--muted);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-theme] .volume-control input[type='range'] {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 28px;
+}
+
+html[data-theme] .volume-control output {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-theme] .sound-preview {
+  justify-self: start;
+}
+
+html[data-theme] .settings-row input[type='checkbox'],
+html[data-theme] .account-badge-setting input[type='checkbox'],
+html[data-theme] .abuse-toggle input[type='checkbox'] {
+  accent-color: var(--green);
+}
+
+/* Reduce ornamental label styling outside the board's game language. */
+html[data-theme] :where(.auth-eyebrow, .auth-form-kicker, .admin-kicker, .spectator-eyebrow, .rent-eyebrow, .dice-result-eyebrow, .victory-eyebrow) {
+  color: var(--muted);
+  letter-spacing: .04em;
+  text-transform: none;
+}
+
+html[data-theme] :where(.toast, .room-chat-unread) {
+  background: var(--deep);
+  color: #fffdf7;
+}
+
+html[data-theme] .toast-error {
+  background: var(--danger-ink);
+  color: #1d0b08;
+}
+
+html[data-theme] .auth-masthead nav > button.theme-toggle > svg {
+  display: block;
+}
+
+html[data-theme='dark'] .board .board-center {
+  --paper: #10251b;
+  --ink: #f1f0df;
+  --muted: #b8c6bc;
+  --green: #8ecba7;
+  --deep: #091f16;
+  --red: #ffad9d;
+  --yellow: #efd17d;
+  --line: #3b5547;
+  --soft: #1a3427;
+  background: #10251b;
+  color: var(--ink);
+}
+
+html[data-theme='dark'] .board .board-center .board-current-location {
+  border-color: #466553;
+  background: #1b392b;
+  color: var(--green);
+}
+
+html[data-theme='dark'] .board .board-center button.board-current-location:hover {
+  border-color: var(--green);
+  background: #234834;
+}
+
+html[data-theme='dark'] .board .board-center .board-current-location :where(small, span > span),
+html[data-theme='dark'] .board .board-center .board-current-turn small,
+html[data-theme='dark'] .board .board-center .board-current-turn > .board-turn-number,
+html[data-theme='dark'] .board .board-center .center-dice > div:last-child > span,
+html[data-theme='dark'] .board .board-center .board-center-footer {
+  color: var(--muted);
+}
+
+html[data-theme='dark'] .board .board-center .board-center-footer {
+  border-color: var(--line);
+}
+
+html[data-theme='dark'] .board .board-center .state-stamp {
+  border-color: var(--red);
+  outline-color: var(--red);
+  background: color-mix(in srgb, #10251b 90%, transparent);
+  color: var(--red);
+}
+
+html[data-theme='dark'] .board .board-center .last-card {
+  background: #3c341f;
+  color: #efd17d;
+}
+
+html[data-theme='dark'] .board .board-center .last-card.musibah {
+  background: #452821;
+  color: #ffad9d;
+}
+
+html[data-theme='dark'] .board .board-center .bekasi-island {
+  background: color-mix(in srgb, #192f24 94%, transparent);
+}
+
+html[data-theme] .room-chat ol:has(.room-chat-empty) {
+  height: 150px;
+}
+
+html[data-theme='dark'] .board-detail-header .board-current-location {
+  border-color: var(--line);
+  background: var(--accent-soft);
+  color: var(--green);
+}
+
+html[data-theme='dark'] .board-detail-header .board-current-location :where(small, span > span) {
+  color: var(--muted);
+}
+
+html[data-theme='dark'] .board-detail-header .last-card {
+  border-color: color-mix(in srgb, var(--gold-ink) 45%, transparent);
+  background: var(--warning-soft);
+  color: var(--gold-ink);
+}
+
+html[data-theme='dark'] .board-detail-header .last-card.musibah {
+  border-color: color-mix(in srgb, var(--danger-ink) 45%, transparent);
+  background: var(--danger-soft);
+  color: var(--danger-ink);
+}
+
+@media (max-width: 650px) {
+  html[data-theme] .masthead {
+    background: var(--card);
+  }
+
+  html[data-theme] .main-nav button,
+  html[data-theme] .social-nav-button,
+  html[data-theme] .mobile-board-button,
+  html[data-theme] .mobile-more-button {
+    min-height: 44px;
+  }
+
+  html[data-theme] :where(.room-panel, .auth-form-card) {
+    box-shadow: none;
+  }
+
+  html[data-theme] .theme-option {
+    min-height: 68px;
+  }
+
+  html[data-theme] .library-page .section-heading {
+    margin-block: 4px 18px;
+  }
+
+  html[data-theme] .library-page .section-heading h1 {
+    font-size: 36px;
+  }
+
+  html[data-theme] .catalog-overview {
+    padding: 12px 0;
+    gap: 14px;
+  }
+
+  html[data-theme] .mobile-action-sheet {
+    border-color: var(--line);
+    background: var(--card);
+    color: var(--ink);
+    box-shadow: 0 -18px 52px -26px #000d;
+  }
+
+  html[data-theme] .mobile-controls {
+    border-color: var(--line);
+    background: var(--card);
+    color: var(--ink);
+    box-shadow: 0 -18px 42px -30px #000d;
+  }
+
+  html[data-theme] .mobile-controls-mine {
+    border-color: var(--green);
+  }
+
+  html[data-theme] :where(.mobile-board-button, .mobile-more-button, .mobile-control-wait) {
+    border-color: var(--line);
+    background: var(--surface-muted);
+    color: var(--green);
+  }
+
+  html[data-theme] .mobile-table-players > .mobile-table-active {
+    border-color: var(--line);
+    background: var(--accent-soft);
+  }
+
+  html[data-theme] :where(.mobile-control-status, .mobile-table-note) {
+    color: var(--muted);
+  }
+
+
+  html[data-theme] .room-chat ol:has(.room-chat-empty) {
+    height: 132px;
+  }
+}
+
+@media (max-width: 560px) {
+  html[data-theme] .header-tools .connection-status,
+  html[data-theme] .header-tools .header-avatar {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  html[data-theme] :where(.button-secondary, .button-danger, .theme-option, .dialog) {
+    border-color: ButtonText;
+  }
+
+  html[data-theme] .theme-option[aria-checked='true'] {
+    outline: 2px solid Highlight;
+  }
+}
+

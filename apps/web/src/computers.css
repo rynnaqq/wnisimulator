@@ -1,0 +1,11 @@
+@layer components {
+  .solo-button { margin-top: 5px; gap: 9px; }
+  .computer-badge { display: inline-flex; align-items: center; gap: 3px; background: #e6e9df; color: #50614e; border: 1px solid #cdd6c4; padding: 3px 5px; border-radius: 5px; font-size: 7px !important; font-weight: 750; letter-spacing: .05em; line-height: 1; white-space: nowrap; }
+  .player-identity strong .computer-badge { margin-left: 4px; }
+  .computer-controls { padding: 0 0 18px; margin-top: -3px; }
+  .computer-controls .button { gap: 8px; }
+  .computer-controls > small { display: block; color: var(--muted); font-size: 9px; line-height: 1.6; text-align: center; margin-top: 8px; }
+  .remove-computer { width: 34px; height: 38px; color: #8f5a43; }
+  .remove-computer:hover { background: #f2dfd2; color: var(--red); }
+  .computer-row .player-identity { min-width: 0; }
+}

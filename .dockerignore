@@ -1,0 +1,13 @@
+node_modules
+dist
+.data
+.tmp
+.env
+.env.*
+!.env.socket
+supabase/.temp
+supabase/.branches
+.git
+test-results
+playwright-report
+Analisis_Lengkap_WNI_Simulator_Hecticholic.pdf

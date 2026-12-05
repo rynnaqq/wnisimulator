@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: wni-simulator
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: wni-simulator-db
+          property: connectionString
+      - key: CLIENT_ORIGIN
+        sync: false
+databases:
+  - name: wni-simulator-db
+    plan: basic-256mb

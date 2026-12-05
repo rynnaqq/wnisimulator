@@ -1,0 +1,63 @@
+@layer components {
+  .court-hearing-dialog { width: min(520px, calc(100% - 24px)); padding: 23px; overflow: auto; overscroll-behavior: contain; }
+  .court-hearing-dialog::backdrop { background: #17291fc2; }
+  .court-hearing-dialog .dialog-header { margin-bottom: 14px; }
+  .court-hearing { display: grid; gap: 14px; }
+  .court-hearing-intro { display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 12px; background: #ece9dd; color: #394d41; }
+  .court-hearing-intro > svg { flex: 0 0 auto; }
+  .court-hearing-intro p { display: grid; gap: 4px; }
+  .court-hearing-intro strong { font-size: 14px; }
+  .court-hearing-intro span { color: #657066; font-size: 10px; line-height: 1.5; }
+  .court-odds { display: grid; gap: 7px; }
+  .court-odds-row { display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; align-items: center; gap: 11px; min-height: 54px; padding: 9px 12px; border: 1px solid #d5d1c2; border-radius: 10px; background: #f5f2e8; color: #4d574f; }
+  .court-odds-row > strong { display: grid; place-items: center; align-self: stretch; border-radius: 7px; background: #deded1; font-family: 'Outfit Variable', sans-serif; font-size: 16px; }
+  .court-odds-row > span { display: grid; gap: 2px; min-width: 0; }
+  .court-odds-row b { font-size: 12px; }
+  .court-odds-row small { color: #697269; font-size: 9px; line-height: 1.4; }
+  .court-odds-danger > strong { background: #f0d4c8; color: #913b30; }
+  .court-odds-warning > strong { background: #f1e0b9; color: #765a17; }
+  .court-odds-safe > strong { background: #dbe9d7; color: #2b634a; }
+  .court-odds-selected { border-width: 2px; border-color: currentColor; box-shadow: 0 3px 10px #23392e17; }
+  .court-odds-selected.court-odds-danger { background: #f7e5dc; color: #913b30; }
+  .court-odds-selected.court-odds-warning { background: #f7ecd2; color: #765a17; }
+  .court-odds-selected.court-odds-safe { background: #e5f0e1; color: #2b634a; }
+  .court-hearing-note, .court-next-step { display: flex; align-items: flex-start; gap: 7px; color: #667067; font-size: 9px; line-height: 1.55; }
+  .court-hearing-note > svg { flex: 0 0 auto; }
+
+  .court-verdict { display: grid; gap: 13px; margin-bottom: 18px; }
+  .court-verdict-stamp { display: grid; justify-items: center; gap: 4px; padding: 13px; border: 2px solid #9b4033; border-radius: 11px; background: #f3ded4; color: #903a2f; text-align: center; }
+  .court-verdict-stamp span { font-size: 8px; font-weight: 850; letter-spacing: .17em; }
+  .court-verdict-stamp strong { font-family: 'Outfit Variable', sans-serif; font-size: clamp(25px, 7vw, 34px); line-height: 1; letter-spacing: .03em; }
+  .court-verdict-free .court-verdict-stamp { border-color: #347054; background: #dfeedd; color: #285e47; }
+  .court-consequence { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 10px; background: #ecebdf; color: #394f42; }
+  .court-consequence > svg { flex: 0 0 auto; }
+  .court-consequence p { display: grid; gap: 3px; }
+  .court-consequence small { color: #72776e; font-size: 7px; font-weight: 850; letter-spacing: .12em; }
+  .court-consequence strong { font-size: 11px; line-height: 1.45; }
+  .court-route { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; color: #687268; }
+  .court-route > span { min-height: 42px; display: flex; align-items: center; justify-content: center; gap: 7px; border: 1px solid #d3d4c8; border-radius: 9px; background: #f2f0e7; color: #4f5a52; font-size: 10px; font-weight: 750; }
+  .court-route .court-route-jail { border-color: #d7a18e; background: #f4dfd5; color: #923d31; }
+  .court-route .court-route-free { border-color: #a9c5a9; background: #e1ecdc; color: #2d644b; }
+  .court-next-step { justify-content: center; text-align: center; }
+}
+
+@layer responsive {
+  @media (max-width: 430px) {
+    .court-hearing-dialog { width: calc(100% - 16px); max-height: calc(100dvh - 16px); padding: 17px; }
+    .court-hearing-dialog .dialog-header { margin-bottom: 10px; }
+    .court-hearing { gap: 10px; }
+    .court-hearing-intro { padding: 11px; }
+    .court-odds { gap: 5px; }
+    .court-odds-row { min-height: 49px; padding-block: 6px; }
+    .court-verdict { gap: 9px; margin-bottom: 14px; }
+    .court-verdict .court-odds-row { min-height: 45px; }
+    .court-verdict .court-odds-row:not(.court-odds-selected) { display: none; }
+    .dice-event-dialog:has(.court-verdict) .event-dice-stage { min-height: 112px; }
+    .dice-event-dialog:has(.court-verdict) .event-dice-number { padding-block: 12px; }
+    .dice-event-dialog:has(.court-verdict) .event-dice-number strong { font-size: 48px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .court-hearing-dialog[open] { animation: none; }
+  }
+}

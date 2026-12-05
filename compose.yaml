@@ -1,0 +1,26 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3001:3001"
+    environment:
+      DATABASE_URL: postgres://wni:wni@postgres:5432/wni
+      CLIENT_ORIGIN: ${CLIENT_ORIGIN:-http://localhost:3001}
+    depends_on:
+      postgres:
+        condition: service_healthy
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: wni
+      POSTGRES_PASSWORD: wni
+      POSTGRES_DB: wni
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wni -d wni"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+volumes:
+  postgres-data:

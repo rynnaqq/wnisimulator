@@ -1,0 +1,87 @@
+@layer components {
+  .board { position: relative; background: #405946; border-color: #294a38; border-radius: 16px; box-shadow: 0 0 0 3px #dddac3, 0 0 0 4px #b9c2a8, 0 12px 24px -12px #173c2c55, 0 28px 48px -36px #173c2c80; }
+  .board.stop-active { border-color: #a84839; box-shadow: 0 0 0 3px #ebd4bc, 0 0 0 4px #c68d72, 0 12px 24px -12px #69392c55; }
+  .board-scroll { padding: 6px 6px 16px; }
+  .board-center { background: #f2f0e3; isolation: isolate; }
+  .board-center::before { content: ''; position: absolute; inset: 7px; border: 1px solid #b7c2a25c; border-radius: 5px; pointer-events: none; z-index: -1; }
+  .board-center::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: -2; opacity: .24; background-image: radial-gradient(#809574 0.6px, transparent .6px); background-size: 6px 6px; }
+  .board-wordmark > span { text-shadow: 0 2px 0 #fff8; }
+  .board-wordmark > strong { text-shadow: 0 1px 0 #fff9; }
+  .board-tile { transition: background-color .18s ease, box-shadow .2s ease; }
+  .board-tile:hover { box-shadow: inset 0 0 0 2px #b3a46a6b; }
+  .property-band { background-image: linear-gradient(135deg, transparent 60%, #fff4 60%, #fff4 72%, transparent 72%); }
+  .tile-number { position: absolute; left: 3px; bottom: 2px; font-size: clamp(4px, .65cqi, 6px); line-height: 1; font-variant-numeric: tabular-nums; font-weight: 500; color: #5369546e; pointer-events: none; }
+  .tile-owned::after { content: ''; position: absolute; inset-inline: 0; bottom: 0; height: 3px; background: var(--owner-color); }
+  .tile-current { background: #e8edce; box-shadow: inset 0 0 0 2px #55794f; animation: tile-arrival .65s ease-out; }
+  .tile-on-route { background-color: #e9edcf; }
+  .tile-destination { background: #f3dfa7; box-shadow: inset 0 0 0 2px #b9903e; }
+  .tile-destination-flag { position: absolute; right: 2px; top: 2px; background: #f8e5b0; border-radius: 3px; color: #6e551b; padding: 2px; display: flex; }
+  .tile-property .tile-destination-flag { top: 9px; }
+  .board-route-overlay { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; overflow: visible; }
+  .board-route-overlay polyline { fill: none; stroke: #8a6e2c; stroke-width: .38; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: .8 1.4; opacity: .6; animation: route-appear .48s ease-out both; }
+  .board-route-overlay circle { fill: #edc9674a; stroke: #a5812f; stroke-width: .22; animation: destination-arrive .48s ease-out both; transform-box: fill-box; transform-origin: center; }
+  .board-tip { display: flex; align-items: center; gap: 4px; }
+  .board-tip-reverse { color: var(--red); }
+  .board-route-note { display: flex; align-items: center; gap: 9px; margin-top: 13px; border: 1px solid #d9d5b8; border-radius: 9px; padding: 10px 12px; background: #eee9d6; color: #54643c; animation: turn-in .25s ease-out; }
+  .board-route-note > span { display: grid; min-width: 0; gap: 2px; }
+  .board-route-note > span strong { font-size: 10px; font-weight: 650; overflow-wrap: anywhere; }
+  .board-route-note small { font-size: 9px; color: #72755c; }
+  .board-route-note > svg { flex-shrink: 0; }
+  .board-route-note > svg:last-child { margin-left: auto; }
+  .board-pawn-layer { position: absolute; inset: 0; z-index: 5; pointer-events: none; overflow: clip; border-radius: inherit; }
+  .pawn-token { position: absolute; inset: 0; pointer-events: none; }
+  .pawn-anchor { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+  .pawn-body { position: absolute; display: flex; transform: translate(-50%, -50%); z-index: 1; }
+  .pawn-body .avatar-small { width: clamp(17px, 4.2cqi, 30px); height: clamp(17px, 4.2cqi, 30px); border: 2px solid #fffdf7; box-shadow: 0 2px 0 #152b2733, 0 3px 6px #152b2740; }
+  .pawn-body .avatar-small svg { width: 65%; height: 65%; }
+  .pawn-shadow { position: absolute; width: clamp(15px, 3.8cqi, 27px); height: clamp(4px, 1cqi, 7px); left: 0; top: 8px; background: #1a302d35; border-radius: 50%; transform: translate(-50%, -50%); }
+  .pawn-active { z-index: 2; }
+  .pawn-active .pawn-body .avatar { outline: 2px solid var(--pawn-color); outline-offset: 2px; }
+  .pawn-turn-marker { position: absolute; left: -3px; top: clamp(-29px, -4.6cqi, -18px); width: 6px; height: 6px; background: var(--pawn-color); rotate: 45deg; border: 1px solid #fffdf7; }
+  .pawn-mine-dot { position: absolute; right: -1px; bottom: -1px; width: 7px; height: 7px; border: 1.5px solid #fffdf7; border-radius: 50%; background: var(--deep); }
+  .pawn-token[data-moving=true] { z-index: 4; }
+  .pawn-token[data-moving=true] .pawn-shadow { opacity: .45; }
+  .pawn-token[data-moving=true] .pawn-body .avatar { outline: 2px solid var(--pawn-color); outline-offset: 1px; }
+  .turn-banner { display: flex; align-items: center; gap: 12px; padding: 13px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 13px; margin-bottom: 16px; animation: turn-in .32s ease-out both; }
+  .turn-banner-mine { border-color: #84a18a; background: #e9efdf; }
+  .turn-banner > div { display: grid; gap: 3px; min-width: 0; }
+  .turn-banner > div > span { color: var(--green); font-size: 8px; letter-spacing: .13em; font-weight: 750; }
+  .turn-banner strong { font-family: 'Outfit Variable', sans-serif; font-size: 15px; line-height: 1.3; overflow-wrap: anywhere; }
+  .turn-round { margin-left: auto; display: inline-flex; flex-shrink: 0; align-items: center; gap: 6px; color: var(--muted); font-size: 10px; }
+  .center-dice[data-rolling=true] .die { animation: throw-die .48s ease-in-out infinite; }
+  .center-dice[data-rolling=true] .die-1 { animation-direction: reverse; animation-delay: -.18s; }
+  .host-rule-note { display: flex; gap: 7px; align-items: center; color: var(--muted); font-size: 9px; border-top: 1px solid var(--line); padding-top: 14px; margin-top: 18px; line-height: 1.5; }
+  .host-rule-note svg { flex-shrink: 0; color: var(--green); }
+  .match-closed-dialog { text-align: center; }
+  .match-closed-dialog .dialog-header h2 { text-align: left; }
+  .match-closed-symbol { display: grid; place-items: center; margin: 8px auto 20px; width: 88px; height: 88px; background: #f4e0d5; border: 1px solid #e9c8b8; color: #b54d38; border-radius: 26px; rotate: -5deg; }
+  .invalid-stamp { display: inline-block; color: #a24532; background: #f5e6de; padding: 7px 11px; border-radius: 6px; font-size: 10px; font-weight: 750; letter-spacing: .08em; margin-bottom: 16px; }
+  .match-closed-dialog > p { line-height: 1.85; margin-bottom: 23px; }
+  @keyframes turn-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes throw-die { 0%, 100% { transform: translateY(0) rotate(-12deg); } 40% { transform: translateY(-12px) rotate(28deg); } 70% { transform: translateY(-4px) rotate(-24deg); } }
+  @keyframes tile-arrival { from { box-shadow: inset 0 0 0 3px #c7a24c; background-color: #f6e2a6; } to { box-shadow: inset 0 0 0 2px #55794f; background-color: #e8edce; } }
+  @keyframes route-appear { from { opacity: 0; stroke-dashoffset: 7; } to { opacity: .6; stroke-dashoffset: 0; } }
+  @keyframes destination-arrive { from { opacity: 0; transform: scale(.55); } to { opacity: 1; transform: scale(1); } }
+  [data-reduced-motion=true] .turn-banner, [data-reduced-motion=true] .center-dice .die, [data-reduced-motion=true] .board-tile, [data-reduced-motion=true] .board-route-overlay *, [data-reduced-motion=true] .board-route-note { animation: none; }
+}
+@layer responsive {
+  @media (max-width: 600px) {
+    .turn-banner { gap: 10px; padding: 11px 12px; }
+    .turn-banner strong { font-size: 13px; }
+    .turn-banner > .avatar { width: 32px; height: 32px; }
+    .turn-round { font-size: 9px; gap: 4px; }
+    .board-fit-view .board-center::before { inset: 4px; }
+    .board-fit-view .board-center::after { background-size: 4px 4px; opacity: .17; }
+    .board-fit-view .tile-number { font-size: .7cqi; left: 2px; bottom: 1px; }
+    .board-fit-view .tile-destination-flag { padding: 1px; }
+    .board-fit-view .tile-destination-flag svg { width: 7px; height: 7px; }
+    .board-fit-view .tile-property .tile-destination-flag { top: 6px; }
+    .board-fit-view .tile-owned::after { height: 2px; }
+    .board-route-note { margin-top: 11px; padding: 8px 10px; }
+    .board-route-note > span strong { font-size: 9px; }
+    .board-route-note small { font-size: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .turn-banner, .center-dice[data-rolling=true] .die, .board-tile, .board-route-overlay *, .board-route-note { animation: none; }
+  }
+}

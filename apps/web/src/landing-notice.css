@@ -1,0 +1,26 @@
+.landing-notice { display: flex; align-items: center; gap: 12px; padding: 14px 16px; margin-bottom: 14px; border: 1px solid #becdb8; border-radius: 15px; background: #edf3e8; color: #283f2b; }
+.landing-notice > svg { flex: none; }
+.landing-notice > div { flex: 1; min-width: 0; }
+.landing-notice small, .landing-notice strong { display: block; }
+.landing-notice small { font-size: 9px; letter-spacing: .1em; font-weight: 750; }
+.landing-notice strong { font-family: 'Outfit Variable', sans-serif; font-size: 21px; line-height: 1.3; margin-top: 3px; }
+.landing-notice p { font-size: 12px; line-height: 1.5; margin-top: 3px; }
+.rent-confirmation-dialog { max-width: 440px; }
+.rent-confirmation { text-align: center; color: #273e2b; }
+.rent-symbol { width: 80px; height: 80px; display: grid; place-items: center; margin: 0 auto 15px; border-radius: 25px; background: #e6eddc; color: #365834; }
+.rent-eyebrow { font-size: 10px; font-weight: 750; letter-spacing: .13em; }
+.rent-confirmation h3 { font-family: 'Outfit Variable', sans-serif; font-size: clamp(28px, 7vw, 38px); line-height: 1.2; margin: 7px 0; overflow-wrap: anywhere; }
+.rent-confirmation > p { font-size: 13px; }
+.rent-confirmation dl { margin: 20px 0; padding: 5px 16px; border: 1px solid #cdd6c3; background: #f1f3e9; border-radius: 14px; text-align: left; }
+.rent-confirmation dl > div { display: flex; gap: 12px; justify-content: space-between; align-items: baseline; padding: 12px 0; }
+.rent-confirmation dt { font-size: 12px; }
+.rent-confirmation dd { margin: 0; font-weight: 700; font-size: 14px; overflow-wrap: anywhere; }
+.rent-confirmation dl > div:first-child dd { font-size: 22px; color: #35542e; }
+.rent-confirmation .rent-note { font-size: 12px; line-height: 1.5; color: #56634e; margin: 12px 0; }
+.dice-destination { display: flex; gap: 10px; align-items: center; background: #edf1e5; border: 1px solid #cad6bf; border-radius: 12px; padding: 12px; margin: 12px 0; color: #2d462e; text-align: left; }
+.dice-destination > svg { flex: none; }
+.dice-destination small, .dice-destination strong, .dice-destination span { display: block; }
+.dice-destination small { font-size: 9px; font-weight: 750; letter-spacing: .1em; }
+.dice-destination strong { font-size: 19px; line-height: 1.3; margin: 3px 0; }
+.dice-destination span { font-size: 11px; line-height: 1.5; }
+@media (max-width: 430px) { .dice-reveal-dialog:has(.dice-destination) .dice-stage { min-height: 135px; padding-block: 16px; } .dice-reveal-dialog:has(.dice-destination) .dice-total strong { font-size: 45px; } .dice-destination { padding: 9px 12px; margin: 8px 0; } }

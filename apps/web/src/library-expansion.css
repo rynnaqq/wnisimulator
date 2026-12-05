@@ -1,0 +1,39 @@
+@layer components {
+  .catalog-overview { display: flex; align-items: center; justify-content: space-between; gap: 24px; background: #e9eddf; border: 1px solid #d4ddc8; border-radius: 14px; padding: 22px 25px; margin: 0 0 26px; }
+  .catalog-overview > div > span { color: var(--green); font-weight: 750; font-size: 9px; letter-spacing: .12em; }
+  .catalog-overview strong { display: block; font-family: 'Outfit Variable', sans-serif; font-size: 25px; margin-block: 6px; }
+  .catalog-overview p { font-size: 11px; color: var(--muted); }
+  .catalog-balance { min-width: 240px; }
+  .catalog-balance > div:first-child { display: flex; justify-content: space-between; gap: 20px; margin-bottom: 10px; font-size: 11px; }
+  .catalog-balance span { display: inline-flex; align-items: center; gap: 6px; }
+  .catalog-balance span i { width: 7px; height: 7px; border-radius: 2px; background: #b7664e; }
+  .catalog-balance span + span i { background: #51836a; }
+  .catalog-balance-track { display: flex; overflow: clip; height: 10px; border-radius: 6px; background: #51836a; }
+  .catalog-balance-track > i:first-child { background: #b7664e; border-right: 3px solid #e9eddf; }
+  .catalog-context-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 15px; border-bottom: 1px solid var(--line); }
+  .catalog-context-row label { display: flex; align-items: center; gap: 12px; color: var(--ink); font-size: 11px; white-space: nowrap; }
+  .catalog-context-row select { width: auto; min-width: 185px; }
+  .catalog-context-row > span { font-size: 10px; color: var(--muted); text-align: right; }
+  .sentiment-label { display: inline-flex; align-items: center; gap: 5px; }
+  .sentiment-label::before { content: ''; width: 5px; height: 5px; background: currentColor; border-radius: 50%; }
+  .sentiment-negative { color: #98523c; }
+  .sentiment-positive { color: #31634a; }
+  .news-references { border-top: 1px solid var(--line); margin-top: 17px; padding-top: 15px; }
+  .news-references summary { font-size: 12px; font-weight: 650; cursor: pointer; }
+  .news-references ol { padding: 12px 0 0 17px; }
+  .news-references li { font-size: 11px; line-height: 1.7; padding-block: 9px; }
+  .news-references li a { display: inline; }
+  .news-references li a svg { vertical-align: middle; margin-left: 4px; }
+  .news-references li > span { display: block; font-size: 10px; color: var(--muted); }
+}
+@layer responsive {
+  @media (max-width: 650px) {
+    .catalog-overview { display: grid; padding: 19px; gap: 20px; }
+    .catalog-overview strong { font-size: 23px; }
+    .catalog-balance { min-width: 0; }
+    .catalog-context-row { display: grid; gap: 10px; }
+    .catalog-context-row > span { text-align: left; }
+    .catalog-context-row label { justify-content: space-between; }
+    .catalog-context-row select { min-width: 0; width: 190px; }
+  }
+}

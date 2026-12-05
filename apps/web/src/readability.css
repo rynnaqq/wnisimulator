@@ -1,0 +1,131 @@
+/* Keep contrast corrections above lazy component styles and responsive sizing. */
+@layer readability {
+  :root {
+    --muted: #526052;
+    --red: #9b3d2b;
+    --gold-ink: #705218;
+    --danger-ink: #8e382c;
+    --control-line: #74816d;
+  }
+
+  .button-primary,
+  .main-nav .nav-active,
+  .filter-tabs .selected,
+  .auth-tabs > .selected {
+    background: var(--green);
+    color: var(--card);
+  }
+
+  .button-primary:not(:disabled):hover,
+  .main-nav .nav-active:hover {
+    background: var(--deep);
+    color: var(--card);
+  }
+
+  .button-secondary {
+    color: var(--green);
+    background: #e9eddf;
+    border: 1px solid var(--control-line);
+  }
+  .button-secondary:not(:disabled):hover { background: #dce4d0; }
+
+  .button-danger {
+    color: var(--red);
+    background: #f6e4dc;
+    border: 1px solid currentColor;
+  }
+
+  .button-danger:not(:disabled):hover { background: #eed0c3; }
+  .button-ghost { color: var(--green); }
+  .option-button small { color: inherit; opacity: 1; }
+  .filter-tabs span { opacity: 1; }
+
+  input:not([type=checkbox]), select { border-color: var(--control-line); }
+  input::placeholder { color: var(--muted); opacity: 1; }
+  .auth-input-wrap > input { border-color: var(--control-line); }
+  .auth-input-wrap > input::placeholder { color: var(--muted); }
+  .auth-input-wrap { color: var(--muted); }
+  .library-search { border-color: var(--control-line); }
+
+  .connection-status { color: var(--muted); }
+  .connection-status.is-connected { color: var(--green); }
+  .status-dot { background: var(--green); }
+  .status-muted { background: #67735d; }
+  .heading-spark { color: var(--gold-ink); }
+  .ready-indicator { color: var(--green); }
+  .ready-indicator:not(.is-ready) > span { background: var(--muted); }
+
+  .avatar {
+    border: 1px solid var(--pawn);
+    box-shadow: inset 0 2px 0 #fff9, 0 3px 6px -3px #26382f40;
+  }
+  .avatar::after { border-color: transparent; }
+  .avatar-active { outline: 3px solid var(--pawn); outline-offset: 2px; }
+
+  .player-identity small,
+  .empty-seat,
+  .room-promise,
+  .waiting-note,
+  .decision-panel > p,
+  .footer,
+  .log-turn { color: var(--muted); }
+  .board-current-location small { color: var(--muted); }
+  .tile-takdir { color: var(--gold-ink); }
+  .tile-pungli,
+  .tile-pertamina { color: var(--danger-ink); }
+  .turn-chip { color: var(--green); }
+  .player-bankrupt { opacity: 1; }
+  .player-bankrupt .player-identity > strong { text-decoration: line-through; }
+  .room-bottom-actions .leave-button { color: var(--red); }
+  .log-mark { color: var(--green); }
+  .game-history .log-danger .log-mark { color: var(--red); }
+  .game-history p { color: #40533e; }
+  .waiting-dots i { background: var(--muted); }
+  .results-panel { color: var(--gold-ink); }
+  .results-rankings li > b,
+  .results-rankings li > small { color: var(--gold-ink); }
+
+  .text-green { color: var(--green); }
+  .text-red { color: var(--red); }
+  .toast { background: var(--deep); color: var(--card); }
+  .toast-error { background: var(--danger-ink); }
+
+  .library-card { color: var(--gold-ink); }
+  .library-card.musibah { color: var(--danger-ink); }
+  .library-card > p,
+  .library-card.musibah > p { color: var(--muted); }
+  .library-card-icon { border: 1px solid currentColor; }
+  .sentiment-negative { color: var(--danger-ink); }
+  .sentiment-positive { color: var(--green); }
+  .stop-filter.selected { color: var(--danger-ink); }
+  .library-deck-art > div { color: var(--gold-ink); }
+  .library-deck-art > div + div { background: #a24732; color: var(--card); }
+  .stop-badge { background: var(--danger-ink); color: var(--card); outline-color: var(--danger-ink); }
+
+  .card-dialog-art { color: var(--gold-ink); }
+  .musibah .card-dialog-art { color: var(--danger-ink); }
+  .card-sentiment-positive { color: var(--green); }
+  .card-sentiment-negative { color: var(--danger-ink); }
+  .roll-outcome .effect-list { color: var(--muted); }
+  .roll-values { color: var(--green); }
+  .special-rules article > svg { color: var(--green); }
+  .special-rules p { color: var(--muted); }
+  .rules-steps article:nth-child(3n) .rule-icon,
+  .rules-callout > svg { color: var(--gold-ink); }
+
+  .dice-stage-label,
+  .dice-stage-bottom { color: #f5edc9; }
+  .dice-ghost { color: var(--gold-ink); }
+  .dice-connection-note { color: var(--red); }
+  .mobile-control-wait { color: var(--muted); }
+
+  @media (forced-colors: active) {
+    .avatar { border-color: CanvasText; }
+    .avatar-active { outline-color: Highlight; }
+    .library-card-icon,
+    .button-secondary,
+    .button-danger { border-color: ButtonText; }
+    .status-dot,
+    .waiting-dots i { background: CanvasText; }
+  }
+}
